@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block title %}Overview — CollegeOS{% endblock %}
+{% block page_title %}Office Overview{% endblock %}
+{% block page_subtitle %}Institution-wide snapshot across all departments{% endblock %}
+
+{% block content %}
+
+<div class="stat-grid">
+  <div class="stat-card">
+    <div class="value">{{ total_students }}</div>
+    <div class="label">Total Students</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ total_teachers }}</div>
+    <div class="label">Total Teachers</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ total_subjects }}</div>
+    <div class="label">Subjects Offered</div>
+  </div>
+  <div class="stat-card">
+    <div class="value">{{ class_sections|length }}</div>
+    <div class="label">Class Sections</div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>Class Sections</h2>
+    <table>
+      <thead>
+        <tr><th>Class</th><th>Students Enrolled</th></tr>
+      </thead>
+      <tbody>
+        {% for section in class_sections %}
+          <tr>
+            <td>{{ section.name }}</td>
+            <td>{{ section.student_count }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2" class="empty-state">No class sections yet. Run <code>seed_data</code> to populate demo data.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>Recent Parent Notifications</h2>
+    <table>
+      <thead>
+        <tr><th>Student</th><th>Sent</th></tr>
+      </thead>
+      <tbody>
+        {% for note in recent_notifications %}
+          <tr>
+            <td>{{ note.student.user.get_full_name }} ({{ note.student.roll_number }})</td>
+            <td>{{ note.sent_at|date:"d M, H:i" }}</td>
+          </tr>
+        {% empty %}
+          <tr><td colspan="2" class="empty-state">No notifications sent yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Manage Records</h2>
+  <p style="color: var(--text-muted); font-size: 14px;">
+    Add or edit teachers, students, subjects, and class sections through the admin panel.
+  </p>
+  <a href="{% url 'admin:index' %}" class="btn btn-primary">Open Admin Panel</a>
+</div>
+
+{% endblock %}

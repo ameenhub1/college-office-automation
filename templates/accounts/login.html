@@ -1,0 +1,47 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign in — College Office Automation System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-card">
+      <div class="brand">College<span>OS</span></div>
+      <div class="tagline">Office Automation System — Attendance, Marks &amp; Records</div>
+
+      {% if form.errors %}
+        <ul class="messages">
+          <li class="error">Incorrect username or password. Please try again.</li>
+        </ul>
+      {% endif %}
+
+      <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="id_username">Username</label>
+          <input type="text" name="username" id="id_username" autofocus required>
+        </div>
+        <div class="form-group">
+          <label for="id_password">Password</label>
+          <input type="password" name="password" id="id_password" required>
+        </div>
+        <input type="hidden" name="next" value="{{ next }}">
+        <button type="submit" class="btn btn-primary">Sign in</button>
+      </form>
+
+      <div class="demo-hint">
+        <strong>Demo accounts</strong> (after running <code>seed_data</code>):<br>
+        Admin — admin / admin12345<br>
+        Teacher — teacher1001 / teacher123<br>
+        Student — student1 / student123
+      </div>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}College Office Automation System{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">College<span>OS</span></div>
+      <div class="sidebar-role">{{ user.get_role_display|default:"" }}</div>
+      <nav>
+        {% if user.is_admin_role %}
+          <a href="{% url 'academics:admin_dashboard' %}">Overview</a>
+          <a href="{% url 'admin:index' %}">Manage Records</a>
+        {% elif user.is_teacher_role %}
+          <a href="{% url 'academics:teacher_dashboard' %}">My Subjects</a>
+        {% elif user.is_student_role %}
+          <a href="{% url 'academics:student_dashboard' %}">My Dashboard</a>
+        {% endif %}
+      </nav>
+      <div class="sidebar-footer">
+        <form action="{% url 'accounts:logout' %}" method="post">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <div>
+          <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+          <div class="subtitle">{% block page_subtitle %}{% endblock %}</div>
+        </div>
+        <div class="user-chip">{{ user.get_full_name|default:user.username }}</div>
+      </div>
+
+      {% if messages %}
+        <ul class="messages">
+          {% for message in messages %}
+            <li class="{{ message.tags }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+</body>
+</html>
