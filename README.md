@@ -134,4 +134,4 @@ Create the database first (`CREATE DATABASE college_automation;` in MySQL), then
 ## Author
 
 **Muhammed Ameen M P**
-📧 careersameen@gmail.com | 📍 Kannur, Kerala, India
+📧 careersameen@gmail.com
